@@ -1,0 +1,50 @@
+body {
+    background-color: rgb(157, 156, 156);
+}
+
+ul {
+    list-style-type: none;  
+}
+
+ul li a {
+    color: rgb(0, 100, 200);      
+    font-size: 18px;               
+    font-weight: bold;                      
+    line-height: 30px;
+}
+
+main h3 {
+    color: black;                          
+    font-size: 18px;                       
+    font-weight: 400;                       
+    background-color: rgb(210, 230, 250);   
+}
+
+main p {
+    color: rgb(30, 57, 107);          
+    font-size: 16px;                  
+    font-weight: 400;                
+    line-height: 24px;                 
+    text-align: left;                  
+}
+
+main ul {
+    padding-left: 0px;
+    background-color: rgb(181, 216, 204);
+}
+
+main ul li {
+    font-size: 16px;                 
+    color: rgb(0, 80, 120);            
+    margin-bottom: 8px;      
+    
+    background-image: url('https://avatars.mds.yandex.net/i?id=472793bca6941cf9a92b1204efc04db9fa0fe739-4119114-images-thumbs&n=13');
+    background-repeat: no-repeat;
+    background-size: 18px 18px;        
+    padding-left: 28px; 
+}
+
+
+.product.hidden {
+    display: none;
+}
