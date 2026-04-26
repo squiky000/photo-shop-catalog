@@ -1,5 +1,8 @@
 let cart = [];
-let cart1 = {};
+
+function saveCartToLocalStorage() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
 
 const products = [
     {
@@ -34,68 +37,34 @@ const products = [
 
 document.addEventListener('DOMContentLoaded', () => {
     
-    
-    initFilters();
-    initAddToCartButtons();
-    initCheckoutButton();
-    initClearCartButton();
-    
-    
-    function initFilters() {
-        const filterSelect = document.getElementById('categoryFilter');
+
+    const calculateTotal = () => {
         
-        
-        filterSelect.addEventListener('change', (event) => {
-            const selectedCategory = event.target.value;
-            filterProducts(selectedCategory);
+        let total = 0;
+        cart.forEach(item => {
+            total += Number(item.price);
         });
-    }
-    
-    
-    const filterProducts = (category) => {
-        const products = document.querySelectorAll('.product');
-        
-        products.forEach(product => {
-            const productCategory = product.dataset.category;
-            
-            if (category === 'all' || productCategory === category) {
-                product.classList.remove('hidden');
-            } else {
-                product.classList.add('hidden');
-            }
-        });
+        return total;
     };
-    
-    
-    
-    
-    function initAddToCartButtons() {
-        const addButtons = document.querySelectorAll('.add-to-cart');
-        
-        addButtons.forEach(button => {
-            button.addEventListener('click', (event) => {
-                const button = event.target;
-                const product = {
-                    id: Number(button.dataset.id),
-                    name: button.dataset.name,
-                    price: Number(button.dataset.price)
-                };
-                
-                addToCart(product);
-            });
-        });
+
+    function updateTotal() {
+        const totalElement = document.getElementById('cart-total');
+        const total = calculateTotal();
+        totalElement.textContent = `Итого: ${total} ₽`;
     }
     
-    
-    const addToCart = (product) => {
-        cart.push(product);
+    const removeFromCart = (index) => {
+        cart.splice(index, 1);
         renderCart();
-        
-        
-        alert(`Товар "${product.name}" добавлен в корзину!`);
+        saveCartToLocalStorage();
     };
-    
-    
+
+    const clearCart = () => {
+        cart = [];
+        renderCart();
+        saveCartToLocalStorage();
+    };
+
     function renderCart() {
         const cartContainer = document.getElementById('cart-items');
         const totalElement = document.getElementById('cart-total');
@@ -132,30 +101,76 @@ document.addEventListener('DOMContentLoaded', () => {
         
         updateTotal();
     }
-    
-    
-    const removeFromCart = (index) => {
-        cart.splice(index, 1);
+
+    const addToCart = (product) => {
+        cart.push(product);
         renderCart();
-    };
-    
-    
-    const calculateTotal = () => {
         
-        let total = 0;
-        cart.forEach(item => {
-            total += item.price;
-        });
-        return total;
+        saveCartToLocalStorage();
+        alert(`Товар "${product.name}" добавлен в корзину!`);
     };
+
+    const filterProducts = (category) => {
+        const products = document.querySelectorAll('.product');
+        
+        products.forEach(product => {
+            const productCategory = product.dataset.category;
+            
+            if (category === 'all' || productCategory === category) {
+                product.classList.remove('hidden');
+            } else {
+                product.classList.add('hidden');
+            }
+        });
+    };
+
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        cart = cart.map(item => ({
+            ...item,
+            price: Number(item.price)
+        }));
+    renderCart();
+         
+    }
+
     
     
-    function updateTotal() {
-        const totalElement = document.getElementById('cart-total');
-        const total = calculateTotal();
-        totalElement.textContent = `Итого: ${total} ₽`;
+    
+    
+    function initFilters() {
+        const filterSelect = document.getElementById('categoryFilter');
+        
+        
+        filterSelect.addEventListener('change', (event) => {
+            const selectedCategory = event.target.value;
+            filterProducts(selectedCategory);
+        });
     }
     
+    
+    
+    
+    
+    
+    
+    function initAddToCartButtons() {
+        const addButtons = document.querySelectorAll('.add-to-cart');
+        
+        addButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const button = event.target;
+                const product = {
+                    id: Number(button.dataset.id),
+                    name: button.dataset.name,
+                    price: Number(button.dataset.price)
+                };
+                
+                addToCart(product);
+            });
+        });
+    }
     
     
     
@@ -189,10 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
+    initFilters();
+    initAddToCartButtons();
+    initCheckoutButton();
+    initClearCartButton();
     
-    const clearCart = () => {
-        cart = [];
-        renderCart();
-    };
     
 }); 
